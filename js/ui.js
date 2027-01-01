@@ -1,6 +1,7 @@
 /* Change My Way: Oberflaeche */
 (function () {
 'use strict';
+const VERSION = '0.5'; /* vor jeder Veroeffentlichung fragen: erhoehen oder gleiche Version */
 const L = window.Logik, KEY = 'cmw.stand.v1', NS = 'http://www.w3.org/2000/svg';
 const NV = '#10243a', FA = '#c2410c', GR = '#51637a';
 const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
@@ -186,6 +187,8 @@ function haupt() {
   let l = L.lage(z, heute());
   if (!z.start) return male();
   const tage = wegtage(l.liste), blick = groesse === 'se' ? 150 : 190;
+  /* iPhone 14: Die Leiste sitzt hoeher, damit die Beschriftung am unteren Rand nicht abgeschnitten wird. */
+  if (groesse === 'g14') { q('nav').style.paddingBottom = '50px'; q('section').style.bottom = '107px'; }
   const h2 = q('header h2'); h2.textContent = z.plan.gewohnheit; h2.nextElementSibling.textContent = haeufig();
   const sc = q('[data-scroll]'), farbe = q('[data-farbe]'), svg = q('[data-scroll] svg[role=img][width="375"]');
   svg.setAttribute('aria-label', 'Route mit ' + l.liste.length + ' Terminen');
@@ -369,7 +372,7 @@ function datenSeite(l) {
   const e = z.plan.exporte.find((x) => !z.gesichert.includes(x));
   const faellig = e === undefined ? 'Alle vorgesehenen Exporte sind erledigt.' : 'Nächster fälliger Export: Tag ' + e + ', ' + wtagLang(L.plus(z.start, e - 1)) + '.';
   const fuss = z.wiederhergestellt ? 'Wurde wiederhergestellt aus Export, keine Abstürze sichtbar' : z.abstuerze ? 'Bisherige Abstürze: ' + z.abstuerze : '';
-  return '<h1 style="margin:0;padding:14px 16px 12px;font-size:24px;line-height:30px;font-weight:800">Daten</h1>' + karte('Sicherung', faellig, 'Export starten', 'data-export-knopf', 'border:0;background:#1f7a3a;color:#fff') + karte('Neue Gewohnheit', 'Eine neue Importdatei ersetzt die aktuelle Gewohnheit. Der Aufstieg beginnt neu.', 'Importdatei laden', 'data-neu', 'border:2px solid ' + NV + ';background:#fff;color:' + NV) + '<button type="button" data-herstellen style="display:flex;margin:0 auto;height:44px;padding:0 12px;align-items:center;gap:6px;border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:' + GR + '"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="' + GR + '" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 7a6 6 0 1 1 -.400 3.500"></path><path d="M2.500 3.500v4h4"></path><path d="M9 6v3.500l2.500 1.500"></path></svg>Backup wiederherstellen</button>' + (fuss ? '<p style="margin:4px 16px 12px;text-align:center;font-size:12px;color:' + GR + '">' + fuss + '</p>' : '');
+  return '<h1 style="margin:0;padding:14px 16px 12px;font-size:24px;line-height:30px;font-weight:800">Daten</h1>' + karte('Sicherung', faellig, 'Export starten', 'data-export-knopf', 'border:0;background:#1f7a3a;color:#fff') + karte('Neue Gewohnheit', 'Eine neue Importdatei ersetzt die aktuelle Gewohnheit. Der Aufstieg beginnt neu.', 'Importdatei laden', 'data-neu', 'border:2px solid ' + NV + ';background:#fff;color:' + NV) + '<button type="button" data-herstellen style="display:flex;margin:0 auto;height:44px;padding:0 12px;align-items:center;gap:6px;border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:' + GR + '"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="' + GR + '" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 7a6 6 0 1 1 -.400 3.500"></path><path d="M2.500 3.500v4h4"></path><path d="M9 6v3.500l2.500 1.500"></path></svg>Backup wiederherstellen</button><div style="margin:4px 16px 12px;padding:14px;border-radius:14px;background:#eef2f6;display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 style="margin:0;font-size:18px;line-height:23px;font-weight:800">App Version</h2><p data-version style="margin:0;font-size:18px;font-weight:800">' + VERSION + '</p></div>' + (fuss ? '<p style="margin:4px 16px 12px;text-align:center;font-size:12px;color:' + GR + '">' + fuss + '</p>' : '');
 }
 function zielSeite(l) {
   const t = document.getElementById('t-ziel').content.cloneNode(true), d = document.createElement('div');

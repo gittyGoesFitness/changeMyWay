@@ -1,4 +1,4 @@
-const C='cmw-f4a3200b3b';
+const C='cmw-32d13a2b72';
 const F=["./", "index.html", "app.css", "js/logik.js", "js/ui.js", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "schrift/manrope-latin-500-normal.woff2", "schrift/manrope-latin-600-normal.woff2", "schrift/manrope-latin-700-normal.woff2", "schrift/manrope-latin-800-normal.woff2", "bilder/1baf55424a.jpg", "bilder/23c957446d.jpg", "bilder/2eb4f934e5.jpg", "bilder/3f48914f98.jpg", "bilder/516bd9994e.jpg", "bilder/685201f832.jpg", "bilder/69f61511cb.jpg", "bilder/8dd808934f.jpg", "bilder/c489bbaba7.jpg", "bilder/c833c55b5e.jpg", "bilder/d25ceb4443.jpg"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('cmw-')&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim()));});
