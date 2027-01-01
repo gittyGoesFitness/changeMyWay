@@ -31,4 +31,5 @@ html,body{margin:0;height:100%;overflow:hidden;background:#fff;overscroll-behavi
 body{font-family:Manrope,system-ui,sans-serif;color:#10243a;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 #buehne{position:fixed;left:0;top:0;transform-origin:0 0;overflow:hidden}
 button{cursor:pointer}
+[data-punkt]:focus:not(:focus-visible){outline:none}
 .meldung{position:fixed;left:16px;right:16px;bottom:90px;margin:0;padding:12px 14px;border-radius:12px;background:#10243a;color:#fff;font-size:15px;font-weight:700;text-align:center;z-index:20}

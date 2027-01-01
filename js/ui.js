@@ -193,7 +193,7 @@ function haupt() {
   const wand = svg.querySelector('[data-wand]').innerHTML;
   z.plan.exporte.forEach((e) => { const d = e - .02; s += '<g data-export="' + e + '" role="img" aria-label="Export an Tag ' + e + '" transform="translate(' + X(d).toFixed(1) + ' ' + Y(d).toFixed(1) + ')"><circle r="11" stroke-width="1.500"></circle><path d="M0 -5v8m-3.500 -3l3.500 3.500l3.500 -3.500" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></g>'; });
   l.liste.forEach((t, i) => {
-    s += '<g data-punkt="' + i + '" role="img" aria-label="Termin ' + (i + 1) + '" transform="translate(' + X(tage[i]).toFixed(1) + ' ' + Y(tage[i]).toFixed(1) + ')"><g data-auf><circle r="16" fill="#f6f3ec" stroke="#55657a" stroke-width="1.500" stroke-dasharray="3 3"></circle><text y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#44546a">' + (i + 1) + '</text></g><g data-zu></g></g>';
+    s += '<g data-punkt="' + i + '" role="button" tabindex="0" style="cursor:pointer" aria-label="Termin ' + (i + 1) + ': Aufgabe anzeigen" transform="translate(' + X(tage[i]).toFixed(1) + ' ' + Y(tage[i]).toFixed(1) + ')"><circle r="24" fill="transparent"></circle><g data-auf><circle r="16" fill="#f6f3ec" stroke="#55657a" stroke-width="1.500" stroke-dasharray="3 3"></circle><text y="5" text-anchor="middle" font-size="14" font-weight="700" fill="#44546a">' + (i + 1) + '</text></g><g data-zu></g></g>';
   });
   svg.innerHTML = s + '<g data-wand>' + wand + '</g>';
   const weg = q('[data-weg]'), schatten = q('[data-schatten]'), fig = q('[data-wand]'), tipp = q('[data-naechste]');
@@ -250,6 +250,27 @@ function haupt() {
     };
     lauf = requestAnimationFrame(schritt);
   };
+
+  /* Antippen eines Routenpunkts zeigt die Aufgabe. Die Kartenebene darueber darf das nicht abfangen. */
+  fig.style.pointerEvents = 'none'; svg.setAttribute('role', 'group');
+  const ebene = q('[data-camp]').parentNode; ebene.style.pointerEvents = 'none';
+  [...ebene.children].forEach((e) => { e.style.pointerEvents = 'auto'; });
+  const info = document.createElement('div');
+  info.setAttribute('role', 'dialog'); info.setAttribute('data-info', '');
+  info.style.cssText = 'position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(16,36,58,.6);z-index:6';
+  wurzel.appendChild(info);
+  info.addEventListener('click', (e) => { if (e.target === info || e.target.closest('button')) info.style.display = 'none'; });
+  const zeigeAufgabe = (i) => {
+    const t = l.liste[i], e = z.erledigt[i];
+    const stand = e ? (e.nach ? 'Nachgetragen am ' : 'Erledigt am ') + tagMonat(e.am) : t.bis < heute() ? 'Noch nachzutragen' : t.von <= heute() ? 'Jetzt fällig' : 'Kommt noch';
+    info.setAttribute('aria-label', 'Termin ' + (i + 1));
+    info.innerHTML = '<div style="width:300px;box-sizing:border-box;padding:20px;border-radius:18px;background:#fff;text-align:center"><p style="margin:0;font-size:13px;font-weight:700;color:' + GR + '">Termin ' + (i + 1) + ' von ' + l.liste.length + '</p><h2 style="margin:4px 0 12px;font-size:21px;line-height:27px;font-weight:800">' + esc(t.aufgabe) + '</h2><p style="margin:0;font-size:14px;line-height:20px;color:' + GR + '">Spätestens fällig am</p><p style="margin:2px 0 6px;font-size:17px;line-height:23px;font-weight:800">' + wtagLang(t.bis) + '</p><p style="margin:0;font-size:13px;line-height:18px;color:' + GR + '">Abhaken ab ' + wtagLang(t.von) + '</p><p style="margin:8px 0 16px;font-size:14px;font-weight:800;color:' + FA + '">' + stand + '</p><button type="button" style="display:block;width:100%;height:48px;border:2px solid ' + NV + ';border-radius:12px;background:#fff;color:' + NV + ';font:inherit;font-size:16px;font-weight:800">Schließen</button></div>';
+    info.style.display = 'flex';
+  };
+  r.querySelectorAll('[data-punkt]').forEach((e) => {
+    e.addEventListener('click', () => zeigeAufgabe(+e.dataset.punkt));
+    e.addEventListener('keydown', (k) => { if (k.key === 'Enter' || k.key === ' ') zeigeAufgabe(+e.dataset.punkt); });
+  });
 
   /* Ueberlagerung fuer Streak, Daten, Ziel */
   const nav = q('nav'), tabs = [...nav.querySelectorAll('button')], unten = parseInt(nav.style.paddingBottom, 10) || 0, oben = groesse === 'se' ? 20 : 45;
