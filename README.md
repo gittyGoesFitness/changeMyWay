@@ -13,6 +13,7 @@ Only 10 Weeks to Go.
 | Plan | QR-Code |
 |---|---|
 | Ich putze mein Zimmer. | ![QR-Code zum Plan](qr/plan-zimmer-putzen.png) |
+| Dachfenster abwischen & lüften. | ![QR-Code zum Plan](qr/plan-dachfenster.png) |
 
 1. Den QR-Code des Plans scannen und die Datei in „Dateien“ sichern.
 2. In der App auf „Importdatei laden“ tippen und die Datei auswählen.
