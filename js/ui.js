@@ -105,9 +105,11 @@ function challenge(r) {
   p[0].textContent = z.plan.gewohnheit; p[1].textContent = haeufig() + ', 10 Wochen lang';
   const muster = innen.querySelector(':scope > div');
   innen.querySelectorAll(':scope > div').forEach((e) => e.remove());
-  z.plan.teile.forEach((t) => {
+  /* Taegliche Plaene (sieben Wochentage, gleiche Aufgabe) erscheinen als ein Eintrag. */
+  const t0 = z.plan.teile[0], taeglich = z.plan.teile.length === 7 && new Set(z.plan.teile.map((t) => t.von)).size === 7 && z.plan.teile.every((t) => t.von === t.bis && t.aufgabe === t0.aufgabe);
+  (taeglich ? [t0] : z.plan.teile).forEach((t) => {
     const e = muster.cloneNode(true), q = e.querySelectorAll('p');
-    q[0].textContent = L.WT[t.von] + ' bis ' + L.WT[t.bis]; q[1].textContent = t.aufgabe; innen.insertBefore(e, zu);
+    q[0].textContent = taeglich ? 'Täglich' : L.WT[t.von] + ' bis ' + L.WT[t.bis]; q[1].textContent = t.aufgabe; innen.insertBefore(e, zu);
   });
   innen.style.maxHeight = (H - 60) + 'px'; innen.style.overflowY = 'auto';
   r.querySelector('[data-auf]').addEventListener('click', () => { box.style.display = 'flex'; });
@@ -190,6 +192,9 @@ function haupt() {
   /* iPhone 14: Die Leiste sitzt hoeher, damit die Beschriftung am unteren Rand nicht abgeschnitten wird. */
   if (groesse === 'g14') { q('nav').style.paddingBottom = '50px'; q('section').style.bottom = '107px'; }
   const h2 = q('header h2'); h2.textContent = z.plan.gewohnheit; h2.nextElementSibling.textContent = haeufig();
+  /* Lange Gewohnheitssaetze verkleinern, damit die Haeufigkeit darunter sichtbar bleibt. */
+  const passe = () => { for (let g = 19; g >= 14; g--) { h2.style.fontSize = g + 'px'; if (h2.offsetHeight < 30) break; } };
+  passe(); document.fonts.ready.then(passe);
   const sc = q('[data-scroll]'), farbe = q('[data-farbe]'), svg = q('[data-scroll] svg[role=img][width="375"]');
   svg.setAttribute('aria-label', 'Route mit ' + l.liste.length + ' Terminen');
   let s = '<path d="' + pfad(0, 71.6) + '" fill="none" stroke="' + NV + '" stroke-opacity=".55" stroke-width="2.500" stroke-dasharray="7 8" stroke-linecap="round"></path><path d="M187 281V190" stroke="#55657a" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 6"></path><path data-schatten d="M0 0" fill="none" stroke="' + NV + '" stroke-opacity=".35" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"></path><path data-weg d="M0 0" fill="none" stroke="#ff6a1f" stroke-width="6.500" stroke-linecap="round" stroke-linejoin="round"></path>';
