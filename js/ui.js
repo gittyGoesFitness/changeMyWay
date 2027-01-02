@@ -93,10 +93,32 @@ async function exportiere() {
   } catch (e) { z.gesichert = vorher; if (e.name !== 'AbortError') hinweis('Der Export hat nicht geklappt.'); }
 }
 
+/* Demo-Video vom Startbildschirm aus */
+function demoVideo() {
+  const d = document.createElement('div'); d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Demo-Video'); d.setAttribute('data-video', '');
+  d.style.cssText = 'position:fixed;inset:0;z-index:30;background:#000;display:flex;box-sizing:border-box;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)';
+  const v = document.createElement('video'); v.src = 'Marketing/ChangeMyWay-Demo.mp4'; v.controls = true; v.playsInline = true;
+  v.style.cssText = 'width:100%;height:100%;min-height:0;object-fit:contain';
+  const zu = document.createElement('button'); zu.type = 'button'; zu.setAttribute('aria-label', 'Video schließen'); zu.textContent = '×';
+  zu.style.cssText = 'position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 12px);width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:' + NV + ';font:inherit;font-size:28px;line-height:1';
+  const schliesse = () => { v.pause(); d.remove(); };
+  zu.addEventListener('click', schliesse); v.addEventListener('ended', schliesse);
+  v.addEventListener('error', () => { schliesse(); hinweis('Das Video braucht eine Internetverbindung.'); });
+  d.append(v, zu); document.body.appendChild(d);
+  const p = v.play(); if (p) p.catch(() => {});
+}
+function videoKnopf(r) {
+  const s = r.querySelector('section'), b = document.createElement('button');
+  b.type = 'button'; b.setAttribute('aria-label', 'Demo-Video abspielen'); b.setAttribute('data-demo', '');
+  b.style.cssText = 'position:absolute;right:16px;bottom:' + (parseInt(s.style.height, 10) + 14) + 'px;width:56px;height:56px;padding:0;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(16,36,58,.35)';
+  b.innerHTML = '<svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" fill="' + FA + '"><rect x="2" y="8" width="18" height="14" rx="3.500"></rect><path d="M21 13l7-4v12l-7-4z"></path></svg>';
+  b.addEventListener('click', demoVideo); s.parentElement.appendChild(b);
+}
+
 function willkommen() {
   const r = zeige('willkommen'), k = r.querySelectorAll('section button');
   k[0].addEventListener('click', importiere); k[1].addEventListener('click', stelleHer);
-  wehen(r);
+  wehen(r); videoKnopf(r);
 }
 
 function challenge(r) {
